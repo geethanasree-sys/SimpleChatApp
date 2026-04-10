@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Chat</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+</head>
+
+<body>
+
+<h2>Simple Chat Application</h2>
+
+<div id="messages"></div>
+
+<input id="message" autocomplete="off">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+
+var socket = io();
+
+function sendMessage(){
+    var msg = document.getElementById("message").value;
+    socket.send(msg);
+}
+
+socket.on('message', function(msg){
+    var p = document.createElement("p");
+    p.innerText = msg;
+    document.getElementById("messages").appendChild(p);
+});
+
+</script>
+
+</body>
+
+</html>
